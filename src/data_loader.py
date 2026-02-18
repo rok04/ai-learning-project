@@ -2,7 +2,7 @@
 
 import pandas as pd
 import numpy as np
-from sklearn.datasets import load_iris, load_boston
+from sklearn.datasets import load_iris, fetch_california_housing
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, MinMaxScaler, LabelEncoder
 from pathlib import Path
@@ -35,20 +35,11 @@ class DataLoader:
     def load_housing(self):
         """Load housing dataset (regression)."""
         logger.info("Loading housing dataset...")
-        # Load from sklearn's load_boston (or use alternative)
-        try:
-            boston = load_boston()
-            X = boston.data
-            y = boston.target
-            feature_names = boston.feature_names
-        except AttributeError:
-            # Alternative: manual loading
-            logger.warning("Using alternative housing data source")
-            data_url = "http://lib.stat.cmu.edu/datasets/boston"
-            raw_df = pd.read_csv(data_url, sep="\s+", skiprows=22, header=None)
-            X = np.hstack([raw_df.values[::2, :], raw_df.values[1::2, :2]])
-            y = raw_df.values[1::2, 2]
-            feature_names = None
+        # Load California housing dataset
+        housing = fetch_california_housing()
+        X = housing.data
+        y = housing.target
+        feature_names = housing.feature_names
         
         return X, y, feature_names
     
